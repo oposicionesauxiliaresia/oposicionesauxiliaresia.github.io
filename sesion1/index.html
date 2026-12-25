@@ -26,7 +26,7 @@
   <p class="lead" style="font-size:25px;max-width:920px">Qué hay detrás de un chat de IA, por qué puede inventarse un artículo y cómo comprobarlo en el BOE antes de estudiarlo.</p>
   <p style="font-size:18px;color:#c9d3e6">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche</p>
   <div class="logos"><span style="font-size:16px;color:#c9d3e6">Preparación de oposiciones de auxiliar administrativo con inteligencia artificial</span></div>
-  <aside class="notes">Bienvenida. Pasa con las flechas o deslizando; la tecla N abre estas notas y F, la pantalla completa. Pregunta de apertura: ¿qué oposiciones preparáis y cuántas a la vez? Reparto orientativo: 10 min de presentación, 30 cómo funciona, 20 coste, 25 prompts, 30 comprobación en el BOE, 30 clave y ficha, 5 de cierre.</aside>
+  <aside class="notes">Bienvenida. Pasa con las flechas o deslizando; la tecla N abre estas notas y F, la pantalla completa. Pregunta de apertura: ¿qué oposiciones preparáis y cuántas a la vez? Reparto orientativo: 10 min de presentación, 25 cómo funciona, 30 coste, 20 prompts, 25 comprobación en el BOE, 35 clave y ficha, 5 de cierre.</aside>
 </section>
 
 <section class="slide">
@@ -58,7 +58,7 @@
   <div class="num">1</div>
   <h2>Qué es un modelo de lenguaje</h2>
   <p class="lead">Una máquina de continuar textos que escribe muy bien y no consulta la ley por sí sola.</p>
-  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">30 minutos</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">25 minutos</p>
 </section>
 
 <section class="slide">
@@ -148,7 +148,7 @@
   <div class="num">2</div>
   <h2>Cuánto cuesta</h2>
   <p class="lead">Suscripción o clave de API, y un tope para que no haya sorpresas.</p>
-  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">20 minutos</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">30 minutos</p>
 </section>
 
 <section class="slide">
@@ -162,6 +162,17 @@
   </div>
   <div class="note-box warn"><b>Son productos distintos</b>, con facturación separada: pagar la suscripción no da saldo en la API, ni al revés. <b>Para este curso basta la clave.</b></div>
   <aside class="notes">Nadie tiene que contratar una suscripción para seguir el curso.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 2 · La API</div>
+  <h2>Qué es una API y por qué la usan las apps del curso</h2>
+  <p class="lead">Una API es la puerta por la que un programa habla con el modelo, sin pasar por la web del chat. La clave identifica quién paga.</p>
+  <div class="body">
+    <div class="flow"><div class="card"><span class="ico">💻</span><h3>Tu navegador</h3><p style="font-size:15.5px">La app, que es una página web, y tu clave, guardada solo ahí</p></div><div class="arr">→</div><div class="card"><span class="ico">☁️</span><h3>El proveedor</h3><p style="font-size:15.5px">OpenAI, Google o Anthropic recibe la petición y cobra a tu cuenta</p></div><div class="arr">→</div><div class="card"><span class="ico">✅</span><h3>La respuesta</h3><p style="font-size:15.5px">Vuelve a la app, que busca las citas en tu texto antes de enseñártela</p></div></div>
+  </div>
+  <div class="note-box ">No hay ningún servidor del curso en medio. Lo que envías <b>solo lo recibe el proveedor</b> que elijas.</div>
+  <aside class="notes">Por eso se pide clave propia: los datos van directamente al proveedor, el tope de gasto lo pone cada cual y EstudIA y ExamForge siguen funcionando cuando acabe el curso.</aside>
 </section>
 
 <section class="slide">
@@ -182,10 +193,35 @@
 </section>
 
 <section class="slide">
+  <div class="kicker">Bloque 2 · Qué se paga</div>
+  <h2>Se paga lo que envías y lo que recibes</h2>
+  <div class="body">
+    <div class="cards c2">
+      <div class="card"><span class="tag">Entrada</span><h3 style="margin-top:12px">Lo que envías</h3><p>Tus instrucciones y el texto de la ley. El modelo lo procesa de golpe.</p></div>
+      <div class="card"><span class="tag" style="background:#e5f4ee;color:var(--sub)">Salida</span><h3 style="margin-top:12px">Lo que recibes</h3><p>La respuesta. Se genera token a token, y por eso cuesta <b>unas 5 veces más</b>.</p></div>
+    </div>
+  </div>
+  <div class="note-box ok">Envía solo los artículos que hacen falta y pide respuestas concretas: <b>un título de la ley, no la ley entera</b>.</div>
+  <aside class="notes">En las tarifas consultadas, la salida cuesta 5 veces la entrada en todos los modelos de la tabla siguiente.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 2 · Grandes y pequeños</div>
+  <h2>De un modelo a otro, el precio cambia 80 veces</h2>
+  <p class="lead">Dólares por millón de tokens: <b>entrada · salida</b>. Un millón de tokens son unas 2.000 páginas.</p>
+  <div class="body">
+    <div class="tabla"><table class="t"><tr><th>Escalón</th><th>Para opositar</th><th>OpenAI</th><th>Anthropic</th><th>Google</th></tr><tr><td><b>Económico</b></td><td>Explicar, resumir, hacer preguntas</td><td>GPT-6 Luna<br><b>0,10 · 0,50</b></td><td>Claude Haiku 5.5<br><b>0,10 · 0,50</b> (1)</td><td>Gemini 3.8 Flash<br><b>1,50 · 7,50</b> (2)</td></tr><tr><td><b>Intermedio</b></td><td>Comparar temarios, leer unas bases largas</td><td>GPT-6.1 Terra<br><b>1 · 5</b></td><td>Claude Sonnet 5.5<br><b>2 · 10</b></td><td>Gemini 4 Hydrogen<br><b>1,50 · 7,50</b></td></tr><tr><td><b>Alto</b></td><td>Criticar un supuesto práctico</td><td>GPT-6.2 Sol<br><b>2 · 10</b></td><td>Claude Opus 5.5<br><b>4 · 20</b></td><td>Gemini 4 Neon<br><b>3 · 15</b></td></tr><tr><td><b>Máximo</b></td><td>No hace falta para este curso</td><td>GPT-6.2 Astra<br><b>8 · 40</b></td><td>Claude Fable 5.2<br><b>8 · 40</b></td><td>Gemini 4 Carbon<br><b>4 · 20</b></td></tr></table></div>
+  </div>
+  <div class="src">(1) Hasta 100.000 tokens por petición; por encima, 0,50 · 2,50. (2) Desde el 1 ene. 2027; antes, 0,75 · 3,75. OpenAI y Google, tarifas del 25 nov. 2026; Anthropic, del 25 dic. 2026. Sin impuestos.</div>
+  <aside class="notes">Actualizar la tabla antes de impartir: las tarifas cambian a menudo. Procede del curso Del prompt al DOI; las de Anthropic se han vuelto a comprobar el 25 de diciembre de 2026. La diferencia grande está entre escalones: de 0,10 a 8 dólares de entrada, 80 veces. La asignación de tareas a cada escalón es orientativa. Luna y Terra ya no figuraban en noviembre en la tabla estándar de OpenAI, solo en la de Flex, a mitad de precio; aquí va su tarifa estándar equivalente.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Bloque 2 · Haz la cuenta</div>
   <h2>¿Cuánto cuesta una tanda de estudio?</h2>
   <div class="body">
     <div class="col calc" data-calc="coste">
+      <p style="margin-bottom:14px"><label for="c0">Modelo</label><select id="c0" data-tarifas><option value="0,10|0,50">GPT-6 Luna · Claude Haiku 5.5</option><option value="1,50|7,50">Gemini 3.8 Flash</option><option value="1|5">GPT-6.1 Terra</option><option value="2|10">GPT-6.2 Sol · Claude Sonnet 5.5</option><option value="4|20">Claude Opus 5.5</option><option value="8|40">GPT-6.2 Astra · Claude Fable 5.2</option></select></p>
       <div class="g"><div><label for="c1">Palabras que envías</label><input id="c1" name="ent" inputmode="numeric" value="6100"></div><div><label for="c2">Palabras que recibes</label><input id="c2" name="sal" inputmode="numeric" value="800"></div>
       <div><label for="c3">Veces</label><input id="c3" name="veces" inputmode="numeric" value="100"></div><div></div>
       <div><label for="c4">Entrada, $ por millón</label><input id="c4" name="pe" inputmode="decimal" value="0,10"></div><div><label for="c5">Salida, $ por millón</label><input id="c5" name="ps" inputmode="decimal" value="0,50"></div></div>
@@ -193,18 +229,44 @@
     </div>    <div class="col narrow">
       <p>Ejemplo: enviar <b>cien veces</b> los 21 artículos y recibir una página cada vez.</p>
       <div class="note-box ok">Con un modelo económico son <b>céntimos</b>. Con el más caro, el mismo trabajo se multiplica por 80.</div>
-      <div class="note-box warn">Las tarifas cambian a menudo. Mira la de tu modelo antes de calcular.</div>
+      <div class="note-box warn">Las tarifas cambian a menudo. Si la de tu modelo es otra, escríbela en las casillas.</div>
     </div>
   </div>
-  <div class="src">Tarifas de OpenAI, Anthropic y Google consultadas el 25 nov. 2026: de 0,10 · 0,50 a 8 · 40 dólares por millón de tokens. Sin impuestos.</div>
-  <aside class="notes">Los valores por defecto son los de un modelo económico según las tarifas consultadas el 25 de noviembre de 2026 para el curso Del prompt al DOI. Cambiarlos en directo por 8 y 40 para ver el efecto del modelo más caro. No incluye impuestos.</aside>
+  <div class="src">Estimación con 1 palabra ≈ 1,3 tokens y las tarifas de la tabla anterior. Sin impuestos.</div>
+  <aside class="notes">Los valores por defecto son los de un modelo económico según las tarifas consultadas el 25 de noviembre de 2026 para el curso Del prompt al DOI. Elegir en directo GPT-6.2 Astra para ver el efecto del modelo más caro. No incluye impuestos.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 2 · Gasto real</div>
+  <h2>Dos semanas de prácticas: 3 céntimos</h2>
+  <div class="body">
+    <figure class="fig" style="flex:1"><img class="shot" src="img/gasto-real.webp" alt="Panel Usage de OpenAI, del 29 de junio al 14 de julio de 2026: gasto total de 0,03 dólares"></figure>    <div class="col">
+      <p>El panel <b>Usage</b> de platform.openai.com muestra lo gastado cada día. Míralo después de cada sesión: es la mejor manera de perderle el miedo al coste.</p>
+      <div class="note-box warn">El gasto se dispara con una <b>clave filtrada</b> o una app que repite peticiones sin parar. Para eso está el <b>tope</b>, que pondremos al final de la sesión.</div>
+    </div>
+  </div>
+  <aside class="notes">Captura real del curso Del prompt al DOI, con una app de simulación, entre el 29 de junio y el 14 de julio de 2026. No es un gasto medido estudiando oposiciones.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 2 · Qué modelo elegir</div>
+  <h2>No hace falta el modelo más caro</h2>
+  <div class="body">
+    <div class="cards c3">
+      <div class="card"><span class="step-n">1</span><h3>Empieza por abajo</h3><p>Un modelo <b>económico</b>, con el texto de la ley pegado, para explicar y preguntar.</p></div>
+      <div class="card"><span class="step-n">2</span><h3>Comprueba</h3><p>Busca en el BOE las citas de dos o tres respuestas.</p></div>
+      <div class="card"><span class="step-n">3</span><h3>Sube si hace falta</h3><p>Si falla con el texto delante, repite <b>esa tarea</b> con el escalón siguiente.</p></div>
+    </div>
+  </div>
+  <div class="note-box warn">Pagar más <b>no evita comprobar</b>. Un modelo caro también puede equivocarse de plazo.</div>
+  <aside class="notes">Las apps cargan la lista de modelos que permite tu clave, y se puede cambiar de modelo en cualquier momento.</aside>
 </section>
 
 <section class="slide dark sep" style="--c:#34d399">
   <div class="num">3</div>
   <h2>Prompts para estudiar</h2>
   <p class="lead">Pedir bien, dar el texto de la ley y obligarla a citar.</p>
-  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">25 minutos</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">20 minutos</p>
 </section>
 
 <section class="slide">
@@ -262,7 +324,7 @@ Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
   <div class="num">4</div>
   <h2>Comprobar en el BOE</h2>
   <p class="lead">Treinta segundos por afirmación. Es el hábito que más vale de todo el curso.</p>
-  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">30 minutos</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">25 minutos</p>
 </section>
 
 <section class="slide">
@@ -327,7 +389,22 @@ Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
   <div class="num">5</div>
   <h2>Tu clave y tu ficha</h2>
   <p class="lead">Paso a paso, con tope de gasto desde el primer minuto.</p>
-  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">30 minutos</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">35 minutos</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 5 · Para qué sirve</div>
+  <h2>De la clave a las apps</h2>
+  <p class="lead">Son páginas web: no se instala nada. Llevan dentro los prompts, los pasos y las comprobaciones; tú pones la clave.</p>
+  <div class="body">
+    <div class="cards c3">
+      <div class="card"><span class="tag">Sesión 2</span><h3 style="margin-top:12px">EstudIA</h3><p>Responde sobre el texto que le das y comprueba cada cita.</p></div>
+      <div class="card"><span class="tag">Sesión 3</span><h3 style="margin-top:12px">ExamForge</h3><p>Hace preguntas tipo test a partir de tus artículos.</p></div>
+      <div class="card"><span class="tag">Sesión 4</span><h3 style="margin-top:12px">OráculoAuxiliar</h3><p>Funciona sin clave. Solo la necesitas para generar preguntas nuevas.</p></div>
+    </div>
+  </div>
+  <div class="note-box "><b>La IA propone, el código comprueba y tú decides.</b> EstudIA y ExamForge traen un ejemplo para probarlas sin clave.</div>
+  <aside class="notes">EstudIA y ExamForge son abiertas. OráculoAuxiliar es solo para quienes han pagado la inscripción, con su código personal. El catálogo completo de herramientas está en fborrasumh.github.io/ia.</aside>
 </section>
 
 <section class="slide">
@@ -335,7 +412,7 @@ Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
   <h2>Tu clave: seis reglas</h2>
   <div class="body">
     <div class="cards c3">
-      <div class="card"><span class="step-n" style=--c:var(--bad)>1</span><h3>Es como una tarjeta</h3><p>Nunca en un correo, un chat, un documento compartido ni una captura.</p></div>
+      <div class="card"><span class="step-n" style=--c:var(--bad)>1</span><h3>Es como una tarjeta</h3><p>Nunca en un correo, un chat, una captura, un documento compartido ni un repositorio.</p></div>
       <div class="card"><span class="step-n">2</span><h3>Con tope de gasto</h3><p>Presupuesto mensual bajo y aviso por correo antes de llegar.</p></div>
       <div class="card"><span class="step-n">3</span><h3>Sin recarga automática</h3><p>Es la forma más común de gastar de más sin enterarse.</p></div>
       <div class="card"><span class="step-n">4</span><h3>Con nombre</h3><p>Por ejemplo, <code>curso-oposiciones</code>. Así la revocas sin tocar nada más.</p></div>
@@ -343,7 +420,7 @@ Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
       <div class="card"><span class="step-n">6</span><h3>Si se ve, revócala</h3><p>Borrarla y crear otra es gratis y tarda segundos.</p></div>
     </div>
   </div>
-  <aside class="notes">Nadie comparte pantalla mientras crea la clave. El curso no necesita las claves de nadie.</aside>
+  <aside class="notes">Una clave que aparece en una diapositiva la puede usar cualquiera que la vea. Nadie comparte pantalla mientras crea la suya. El curso no necesita las claves de nadie.</aside>
 </section>
 
 <section class="slide">
@@ -351,7 +428,7 @@ Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
   <h2>Cuenta en la plataforma y saldo mínimo</h2>
   <div class="body">
     <div class="col">
-      <p><span class="step-n">1</span> Entra en <b>platform.openai.com</b>, la plataforma de desarrollo, <b>no</b> ChatGPT. Verifica el correo y el móvil.</p>
+      <p><span class="step-n">1</span> Entra en <b>platform.openai.com</b>, la plataforma de desarrollo, <b>no</b> ChatGPT. Si ya usas ChatGPT, vale la misma cuenta. Verifica el correo y el móvil.</p>
       <p style="margin-top:16px"><span class="step-n">2</span> <b>Settings → Billing</b> → <i>Add payment method</i>. Añade el mínimo, <b>5 $</b>. Sin saldo, la clave existe pero no responde.</p>
       <div class="note-box warn">Deja <b>Auto recharge</b> desactivado.</div>
     </div>    <div class="col narrow">
@@ -368,7 +445,7 @@ Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
     <div class="col">
       <p><span class="step-n">3</span> En <b>Limits</b>: presupuesto mensual de <b>5 $</b> y aviso por correo al llegar a <b>4 $</b>.</p>
       <p style="margin-top:16px"><span class="step-n">4</span> En <b>API keys</b> → <i>Create new secret key</i>. Nombre: <code>curso-oposiciones</code>.</p>
-      <div class="note-box warn">La clave <b>se muestra una sola vez</b>. Cópiala en ese momento y guárdala en un gestor de contraseñas.</div>
+      <div class="note-box warn">Empieza por <code>sk-proj-</code> y <b>se muestra una sola vez</b>. Cópiala en ese momento y guárdala en un gestor de contraseñas.</div>
     </div>    <div class="col narrow">
       <div class="mock"><div class="bar">platform.openai.com · API keys</div><div class="in"><p style="font-weight:600;margin-bottom:8px;font-size:15px">Save your key</p><div class="row"><span class="mono">sk-proj-••••••••••••</span><span class="btn">Copy</span></div><p style="font-size:13px;color:var(--bad);margin-top:8px">No volverás a ver esta clave.</p><p style="font-size:13px;color:var(--muted);margin-top:4px">Esquema de la pantalla.</p></div></div>
     </div>
@@ -383,11 +460,11 @@ Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
     <div class="col">
       <ol style="padding-left:1.2em;font-size:20px"><li>Entra en <b>aistudio.google.com</b> con una cuenta de Google.</li><li><b>Get API key</b> → crea una clave. El nivel gratuito limita las peticiones por minuto y por día.</li><li>En las apps del curso, pulsa <b>IA</b>, elige <b>Google Gemini</b> y pega la clave.</li></ol>
     </div>    <div class="col narrow">
-      <div class="note-box warn">En un nivel gratuito, lo que envías puede usarse para mejorar los productos del proveedor. <b>Lee las condiciones vigentes</b> y no mandes datos personales.</div>
+      <div class="note-box warn"><b>El precio puede ser tu contenido.</b> En el nivel gratuito, Google usa lo que envías para mejorar sus productos y pueden leerlo revisores. En la UE se aplican las condiciones de pago. Aun así, <b>nada de datos personales</b>.</div>
       <div class="note-box ok">Para este curso enviamos <b>leyes y bases publicadas</b>, que ya son públicas.</div>
     </div>
   </div>
-  <div class="src">Gemini API Additional Terms of Service: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">ai.google.dev/gemini-api/terms</a>.</div>
+  <div class="src">Gemini API Additional Terms of Service, en vigor desde el 23 mar. 2026: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">ai.google.dev/gemini-api/terms</a>.</div>
   <aside class="notes">Las condiciones de Google distinguen por país; comprobar las vigentes el día de la sesión en ai.google.dev/gemini-api/terms.</aside>
 </section>
 
@@ -396,7 +473,7 @@ Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
   <h2>Prueba la clave en EstudIA</h2>
   <div class="body">
     <div class="col">
-      <ol style="padding-left:1.2em;font-size:20px"><li>Abre <a href="https://fborrasumh.github.io/Estudia/" target="_blank" rel="noopener">EstudIA</a> y pulsa <b>IA</b>, arriba a la derecha.</li><li>Elige proveedor, pega la clave y selecciona un modelo económico.</li><li>Pulsa <b>Ver un ejemplo</b> para conocer la pantalla: funciona sin clave.</li></ol>
+      <ol style="padding-left:1.2em;font-size:20px"><li>Abre <a href="https://fborrasumh.github.io/Estudia/" target="_blank" rel="noopener">EstudIA</a> y pulsa <b>IA</b>, arriba a la derecha.</li><li>Elige proveedor, pega la clave y selecciona un modelo económico, por ejemplo <b>GPT-6 Luna</b>.</li><li>Haz una pregunta corta. Si responde, ya está.</li><li>Pulsa <b>Ver un ejemplo</b> para conocer la pantalla: funciona sin clave.</li></ol>
       <div class="note-box ok">La clave se guarda solo en tu navegador. En otro ordenador tendrás que pegarla de nuevo.</div>
     </div>    <div class="col narrow">
       <div class="card"><h3>Si no responde</h3><p style="margin-top:6px"><b>insufficient_quota</b>: falta saldo (paso 2).<br><b>incorrect API key</b>: casi siempre, un espacio pegado al copiar.</p></div>
@@ -404,6 +481,22 @@ Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
     </div>
   </div>
   <aside class="notes">La usaremos a fondo en la sesión 2.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 5 · Ayuda</div>
+  <h2>Si algo se atasca</h2>
+  <div class="body">
+    <div class="cards c3">
+      <div class="card"><h3>He perdido la clave</h3><p>No se recupera. En <b>API keys</b>, borra la antigua y crea otra.</p></div>
+      <div class="card"><h3><code>insufficient_quota</code></h3><p>La clave es correcta, pero no hay saldo. Vuelve al paso 2.</p></div>
+      <div class="card"><h3><code>incorrect API key</code></h3><p>Casi siempre, un espacio al copiar. Borra el campo y pega de nuevo.</p></div>
+      <div class="card"><h3>Tengo ChatGPT Plus</h3><p>No sirve: la suscripción no incluye la API. Hay que cargar saldo igualmente.</p></div>
+      <div class="card"><h3>No pasa la tarjeta</h3><p>Prueba con otra personal o de prepago, o usa la clave gratuita de Gemini.</p></div>
+      <div class="card"><h3>Aún no tengo clave</h3><p>Sigue la clase con los ejemplos de las apps y créala antes de la sesión 2.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Dejar esta diapositiva proyectada mientras cada persona termina su clave.</aside>
 </section>
 
 <section class="slide">

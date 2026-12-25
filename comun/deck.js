@@ -90,6 +90,8 @@
         out('neta', num(neta)); out('diez', num(Math.max(0, neta) / (n || 1) * 10)); out('blanco', String(n - a - m));
       }
     }[c.dataset.calc];
+    const t = c.querySelector('[data-tarifas]');
+    if (t) t.addEventListener('input', () => [c.querySelector('[name=pe]').value, c.querySelector('[name=ps]').value] = t.value.split('|'));
     c.addEventListener('input', f); f();
   });
 })();
