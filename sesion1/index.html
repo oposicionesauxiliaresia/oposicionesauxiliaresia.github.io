@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 1 · Fundamentos: la IA para opositar — Oposiciones de auxiliar administrativo con IA</title>
+<meta name="description" content="Sesión 1: qué es un modelo de lenguaje, cuánto cuesta, prompts para estudiar y cómo comprobar en el BOE lo que responde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/deck.css">
+</head>
+<body>
+<div id="prog"></div>
+<div id="nav"><button id="prev" aria-label="Anterior">‹</button><span id="count"></span><button id="next" aria-label="Siguiente">›</button></div>
+<div id="ui">
+  <button id="bNotas" title="Notas (N)">Notas</button>
+  <button id="bFull" title="Pantalla completa (F)">Pantalla completa</button>
+  <a href="../">Portal del curso</a>
+</div>
+
+<main id="stage">
+
+<section class="slide dark">
+  <div class="kicker" style="--c:#9cc0ff">Sesión 1 · Oposiciones de auxiliar administrativo con IA</div>
+  <h2 style="font-size:62px;max-width:1080px;margin-top:40px">Fundamentos: la IA para opositar</h2>
+  <p class="lead" style="font-size:25px;max-width:920px">Qué hay detrás de un chat de IA, por qué puede inventarse un artículo y cómo comprobarlo en el BOE antes de estudiarlo.</p>
+  <p style="font-size:18px;color:#c9d3e6">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche</p>
+  <div class="logos"><span style="font-size:16px;color:#c9d3e6">Preparación de oposiciones de auxiliar administrativo con inteligencia artificial</span></div>
+  <aside class="notes">Bienvenida. Pasa con las flechas o deslizando; la tecla N abre estas notas y F, la pantalla completa. Pregunta de apertura: ¿qué oposiciones preparáis y cuántas a la vez? Reparto orientativo: 10 min de presentación, 30 cómo funciona, 20 coste, 25 prompts, 30 comprobación en el BOE, 30 clave y ficha, 5 de cierre.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">El curso</div>
+  <h2>Cuatro sesiones, un solo hilo: tus oposiciones</h2>
+  <p class="lead">Cada sesión termina con un material tuyo que se usa en la siguiente. Trabaja con las convocatorias que de verdad preparas.</p>
+  <div class="body">
+    <div class="flow"><div class="card"><span class="ico">🧭</span><h3>1. Fundamentos</h3><p style="font-size:15.5px">La IA, su coste y cómo comprobarla</p></div><div class="arr">→</div><div class="card"><span class="ico">📰</span><h3>2. Boletín y temario</h3><p style="font-size:15.5px">Bases leídas y temas comunes</p></div><div class="arr">→</div><div class="card"><span class="ico">📝</span><h3>3. Temario y examen</h3><p style="font-size:15.5px">Preguntas propias y un supuesto</p></div><div class="arr">→</div><div class="card"><span class="ico">🎯</span><h3>4. OráculoAuxiliar</h3><p style="font-size:15.5px">Plan, entrenamiento y simulacro</p></div></div>
+  </div>
+  <div class="note-box ">Si aún no tienes una convocatoria elegida, usa la del <b>Estado</b>: es la que servirá de ejemplo todo el curso.</div>
+  <aside class="notes">Explicar que el curso no sustituye el estudio del temario ni garantiza una plaza. Enseña a estudiar con la IA y a no fiarse de ella.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hoy</div>
+  <h2>Al acabar la sesión tendrás</h2>
+  <div class="body">
+    <div class="cards c3">
+      <div class="card"><span class="step-n">1</span><h3>Tu clave de IA</h3><p>Una clave de API con saldo pequeño, tope de gasto y la recarga automática apagada.</p></div>
+      <div class="card"><span class="step-n">2</span><h3>Tu ficha de opositor</h3><p>Qué oposiciones preparas, cuántas horas tienes y qué materias se te resisten.</p></div>
+      <div class="card"><span class="step-n">3</span><h3>Una respuesta corregida</h3><p>Una respuesta de la IA sobre una ley, corregida por ti con el texto del BOE.</p></div>
+    </div>
+  </div>
+  <div class="note-box ">Los tres se recogen en el <a href="../materiales/cuaderno-del-opositor.docx">cuaderno del opositor</a> (Word).</div>
+  <aside class="notes">Los tres puntos son el entregable de la sesión 1. Las hojas están en el cuaderno del curso (Word), en el portal.</aside>
+</section>
+
+<section class="slide dark sep" style="--c:#6ea0ff">
+  <div class="num">1</div>
+  <h2>Qué es un modelo de lenguaje</h2>
+  <p class="lead">Una máquina de continuar textos que escribe muy bien y no consulta la ley por sí sola.</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">30 minutos</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 1 · Lo básico</div>
+  <h2>Escribes un texto. El modelo devuelve otro.</h2>
+  <div class="body">
+    <div class="col">
+      <div class="mock"><div class="bar">Chat de IA</div><div class="in">
+        <p style="font-size:17px"><b>Prompt (lo que pides)</b><br>Explícame en 100 palabras qué es el silencio administrativo, con un ejemplo de licencia municipal.</p>
+        <hr style="border:0;border-top:1px solid #e4e3df;margin:14px 0">
+        <p style="font-size:17px"><b>Respuesta (lo que genera)</b><br>Es lo que ocurre cuando la Administración no notifica su decisión a tiempo…</p></div></div>
+    </div>    <div class="col">
+      <ul><li>La calidad depende de <b>lo que le das</b>: con el texto de la ley delante responde mejor.</li><li>No es un buscador. Algunos chats buscan en internet, pero <b>también se equivocan al leer</b>.</li><li>Cada vez que preguntas puede contestar algo distinto.</li></ul>
+    </div>
+  </div>
+  <aside class="notes">Preguntar quién ha usado ya ChatGPT, Gemini o Claude para estudiar y qué le falló. Las respuestas dan pie al resto del bloque.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 1 · Cómo escribe</div>
+  <h2>Elige la palabra más probable, una y otra vez</h2>
+  <div class="body">
+    <div class="col">
+      <p class="pred">«El plazo para subsanar la solicitud es de <span class="blank">¿?</span> días»</p>
+      <div class="bars">
+        <div class="brow"><span>diez</span><div class="btrack"><div class="bfill" style="width:62%"></div></div><span class="bval">62 %</span></div>
+        <div class="brow"><span>quince</span><div class="btrack"><div class="bfill" style="width:21%"></div></div><span class="bval">21 %</span></div>
+        <div class="brow"><span>veinte</span><div class="btrack"><div class="bfill" style="width:9%"></div></div><span class="bval">9 %</span></div>
+        <div class="brow"><span>otras</span><div class="btrack"><div class="bfill" style="width:8%"></div></div><span class="bval">8 %</span></div>
+      </div>
+      <p style="font-size:14px;color:var(--muted);margin-top:8px">Porcentajes ilustrativos, no medidos en un modelo real.</p>
+    </div>    <div class="col narrow">
+      <div class="note-box warn"><b>«Quince» suena igual de bien que «diez».</b> El modelo no sabe que se ha equivocado, y lo escribe con la misma seguridad.</div>
+      <div class="note-box">La ley dice <b>diez</b>: artículo 68.1 de la Ley 39/2015. En un examen, esa palabra vale una pregunta.</div>
+    </div>
+  </div>
+  <div class="src">Ley 39/2015, art. 68.1.</div>
+  <aside class="notes">La idea más importante de la sesión. Predecir lo probable no es consultar la norma. Plazos, órganos competentes y números de artículo son justo lo que más se pregunta y lo más fácil de inventar.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 1 · Dónde falla</div>
+  <h2>Cuatro errores típicos cuando le preguntas por una ley</h2>
+  <div class="body">
+    <div class="cards c2">
+      <div class="card"><h3>⏱️ Plazos cambiados</h3><p>Diez por quince, hábiles por naturales. Son los distractores clásicos de los exámenes.</p></div>
+      <div class="card"><h3>🔢 Artículo equivocado</h3><p>El contenido es correcto, pero lo atribuye a otro artículo o a otra ley.</p></div>
+      <div class="card"><h3>📜 Norma derogada</h3><p>Contesta con una redacción antigua, como la de la Ley 30/1992, que ya no está en vigor.</p></div>
+      <div class="card"><h3>🤝 Te da la razón</h3><p>Si le insistes en algo falso, puede acabar aceptándolo. No es un árbitro.</p></div>
+    </div>
+  </div>
+  <div class="src">Sobre la complacencia: Queen O, Zou J. The shelf life of LLM findings. Stanford, 2 nov. 2026 (sin revisión por pares).</div>
+  <aside class="notes">La complacencia está entre los fallos que persisten en los modelos nuevos, según el trabajo de Queen y Zou (noviembre de 2026, blog sin revisión por pares). La Ley 30/1992 quedó derogada por la Ley 39/2015.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 1 · Lo que se ha medido</div>
+  <h2>Acierta el test mejor de lo que razona</h2>
+  <div class="body">
+    <div class="col">
+      <div class="cards c2"><div class="card"><div class="n-big">85,5</div><p style="margin-top:8px">sobre 100 respondiendo sin justificar</p></div><div class="card"><div class="n-big" style="--c:var(--warn)">66,7</div><p style="margin-top:8px">sobre 100 cuando hay que razonar en derecho</p></div></div>
+      <p style="margin-top:18px">Es el resultado de varios modelos ante el examen de acceso a la <b>Abogacía</b> española.</p>
+    </div>    <div class="col narrow">
+      <div class="note-box">Es otro examen y son otros modelos: orienta, pero <b>no mide</b> lo que harán en una oposición de auxiliar.</div>
+      <div class="note-box warn">No hemos encontrado un estudio equivalente sobre oposiciones de auxiliar administrativo.</div>
+    </div>
+  </div>
+  <div class="src">Evaluación del razonamiento jurídico de los modelos de lenguaje ante el examen de acceso a la Abogacía Española. <a href="https://repositorio.comillas.edu/items/56246039-f1c4-4e13-948f-2638017b7ace" target="_blank" rel="noopener">Repositorio Comillas</a>.</div>
+  <aside class="notes">Trabajo de la Universidad Pontificia Comillas. Las cifras proceden del resumen del repositorio.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 1 · Estudiar con IA</div>
+  <h2>Tutor sí, atajo no</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-top:4px solid var(--bad)"><h3>Atajo</h3><div class="n-big" style="--c:var(--bad);margin:10px 0">−17 %</div><p>Casi mil estudiantes de matemáticas practicaron con IA. Quienes usaron un chat corriente sacaron un 17 % menos que quienes nunca lo tuvieron cuando se les retiró.</p></div>
+    </div>    <div class="col">
+      <div class="card" style="border-top:4px solid var(--ok)"><h3>Tutor</h3><p style="margin-top:10px">Con una versión que daba <b>pistas en vez de soluciones</b>, ese efecto negativo desapareció en su mayor parte.</p><p style="margin-top:12px">Traducido a la oposición: que la IA <b>te pregunte</b>, y contesta tú antes de mirar.</p></div>
+    </div>
+  </div>
+  <div class="src">Bastani H et al. Generative AI without guardrails can harm learning. PNAS 2025;122(26):e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">doi:10.1073/pnas.2422633122</a></div>
+  <aside class="notes">Un solo instituto de Turquía, otoño de 2023, con GPT-4. No se puede extrapolar sin más a opositores adultos, pero la idea de fondo coincide con lo que se sabe de la práctica de recuperación, que veremos en la sesión 3.</aside>
+</section>
+
+<section class="slide dark sep" style="--c:#f59e0b">
+  <div class="num">2</div>
+  <h2>Cuánto cuesta</h2>
+  <p class="lead">Suscripción o clave de API, y un tope para que no haya sorpresas.</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">20 minutos</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 2 · Dos formas de pagar</div>
+  <h2>Suscripción o clave de API</h2>
+  <div class="body">
+    <div class="cards c2">
+      <div class="card"><span class="tag">Suscripción</span><div class="n-big" style="margin:14px 0 8px">≈ 20 € / mes</div><p>La app de chat: ChatGPT, Gemini, Claude. Cuota fija con límites de uso. Cómoda para conversar. Hay versiones gratuitas más limitadas.</p></div>
+      <div class="card"><span class="tag" style="background:#e5f4ee;color:var(--sub)">Clave de API</span><div class="n-big" style="--c:var(--sub);margin:14px 0 8px">Pago por uso</div><p>Pagas por la cantidad de texto. La clave conecta el modelo con las apps del curso, que además comprueban las citas.</p></div>
+    </div>
+  </div>
+  <div class="note-box warn"><b>Son productos distintos</b>, con facturación separada: pagar la suscripción no da saldo en la API, ni al revés. <b>Para este curso basta la clave.</b></div>
+  <aside class="notes">Nadie tiene que contratar una suscripción para seguir el curso.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 2 · La unidad de medida</div>
+  <h2>El modelo no lee palabras: lee tokens</h2>
+  <div class="body">
+    <div class="col">
+      <p>El texto se trocea en fragmentos: palabras cortas enteras y trozos de las largas.</p>
+      <p class="mono" style="font-size:20px;line-height:2.2;margin-top:12px"><span class="tag">El</span> <span class="tag">inter</span><span class="tag">esado</span> <span class="tag">podrá</span> <span class="tag">inter</span><span class="tag">poner</span> <span class="tag">recur</span><span class="tag">so</span> <span class="tag">de</span> <span class="tag">alz</span><span class="tag">ada</span></p>
+      <p style="font-size:14px;color:var(--muted)">Troceo ilustrativo: cada modelo lo hace a su manera.</p>
+    </div>    <div class="col">
+      <div class="note-box">Regla práctica en castellano: <b>1 palabra ≈ 1,3 tokens</b>.</div>
+      <div class="note-box">El texto de práctica del curso, 21 artículos de la Ley 39/2015, tiene unas <b>6.100 palabras</b>: cerca de 8.000 tokens.</div>
+      <div class="note-box">Se paga lo que envías <b>y</b> lo que recibes, y la respuesta cuesta más.</div>
+    </div>
+  </div>
+  <aside class="notes">La regla de 1,3 basta para hacerse una idea del gasto.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 2 · Haz la cuenta</div>
+  <h2>¿Cuánto cuesta una tanda de estudio?</h2>
+  <div class="body">
+    <div class="col calc" data-calc="coste">
+      <div class="g"><div><label for="c1">Palabras que envías</label><input id="c1" name="ent" inputmode="numeric" value="6100"></div><div><label for="c2">Palabras que recibes</label><input id="c2" name="sal" inputmode="numeric" value="800"></div>
+      <div><label for="c3">Veces</label><input id="c3" name="veces" inputmode="numeric" value="100"></div><div></div>
+      <div><label for="c4">Entrada, $ por millón</label><input id="c4" name="pe" inputmode="decimal" value="0,10"></div><div><label for="c5">Salida, $ por millón</label><input id="c5" name="ps" inputmode="decimal" value="0,50"></div></div>
+      <p style="font-size:15px;color:var(--muted)">Total estimado</p><div class="res" data-out="total"></div>
+    </div>    <div class="col narrow">
+      <p>Ejemplo: enviar <b>cien veces</b> los 21 artículos y recibir una página cada vez.</p>
+      <div class="note-box ok">Con un modelo económico son <b>céntimos</b>. Con el más caro, el mismo trabajo se multiplica por 80.</div>
+      <div class="note-box warn">Las tarifas cambian a menudo. Mira la de tu modelo antes de calcular.</div>
+    </div>
+  </div>
+  <div class="src">Tarifas de OpenAI, Anthropic y Google consultadas el 25 nov. 2026: de 0,10 · 0,50 a 8 · 40 dólares por millón de tokens. Sin impuestos.</div>
+  <aside class="notes">Los valores por defecto son los de un modelo económico según las tarifas consultadas el 25 de noviembre de 2026 para el curso Del prompt al DOI. Cambiarlos en directo por 8 y 40 para ver el efecto del modelo más caro. No incluye impuestos.</aside>
+</section>
+
+<section class="slide dark sep" style="--c:#34d399">
+  <div class="num">3</div>
+  <h2>Prompts para estudiar</h2>
+  <p class="lead">Pedir bien, dar el texto de la ley y obligarla a citar.</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">25 minutos</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 3 · La plantilla</div>
+  <h2>Un prompt de estudio en cinco piezas</h2>
+  <div class="body">
+    <div class="col" style="flex:1.6">
+<pre class="code"><b>[Papel]</b> Eres preparador de oposiciones de auxiliar administrativo (C2).
+<b>[Material]</b> Usa SOLO el texto que pego al final. Si la respuesta no está, dilo.
+<b>[Tarea]</b> Explícame el cómputo de plazos en 150 palabras, con un ejemplo.
+<b>[Cita]</b> Tras cada afirmación, copia entre comillas la frase exacta y su artículo.
+<b>[Pregunta]</b> Termina con 3 preguntas para que las conteste yo. No des la solución.
+
+Texto: """ (pega aquí los artículos 29 a 33 de la Ley 39/2015) """</pre>
+    </div>    <div class="col narrow">
+      <ul><li>El <b>material</b> es la pieza que más errores evita.</li><li>La <b>cita</b> te permite buscar la frase en el BOE en segundos.</li><li>Las <b>preguntas</b> te hacen recordar, que es como se aprende.</li></ul>
+    </div>
+  </div>
+  <aside class="notes">Copiar el prompt en un chat y proyectar la respuesta. Después repetirlo sin las piezas Material y Cita, para comparar.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 3 · Repertorio</div>
+  <h2>Seis encargos que ayudan a opositar</h2>
+  <div class="body">
+    <div class="cards c3">
+      <div class="card"><h3>Comparar</h3><p>«Haz una tabla: recurso de alzada y de reposición. Plazo, órgano y efecto del silencio, con artículo.»</p></div>
+      <div class="card"><h3>Preguntar</h3><p>«Hazme 5 preguntas, una a una. Corrige cada respuesta antes de pasar a la siguiente.»</p></div>
+      <div class="card"><h3>Buscar la trampa</h3><p>«¿Qué palabras de este artículo cambiaría un tribunal para hacer una opción falsa?»</p></div>
+      <div class="card"><h3>Contar un caso</h3><p>«Invéntate un caso de ventanilla donde se aplique el artículo 68.»</p></div>
+      <div class="card"><h3>Reglas de memoria</h3><p>«Dame una regla para recordar los plazos de este texto.»</p></div>
+      <div class="card"><h3>Explicar un fallo</h3><p>«Marqué la B y era la C. Explícame por qué con la frase de la ley.»</p></div>
+    </div>
+  </div>
+  <aside class="notes">Todos funcionan mejor con el texto de la ley pegado. Las hojas con los prompts completos están en el cuaderno.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 3 · Lo que no se pega</div>
+  <h2>Datos personales: tampoco los tuyos</h2>
+  <div class="body">
+    <div class="col">
+      <h3 style="margin-bottom:8px">No subas a una IA</h3><ul><li>Tu solicitud con DNI, domicilio o firma.</li><li>Certificados de discapacidad, médicos o de familia numerosa.</li><li>Listas de admitidos, notas o reclamaciones de otras personas.</li><li>Expedientes reales, si ya trabajas en una Administración.</li></ul>
+    </div>    <div class="col">
+      <div class="note-box ok"><b>Sí puedes usar</b> leyes, bases publicadas, programas y cuadernillos oficiales de examen.</div>
+      <div class="note-box">El estado de salud es una <b>categoría especial</b> de datos en el artículo 9 del Reglamento general de protección de datos. También es tema de examen.</div>
+      <div class="note-box warn">Que una lista esté publicada en un boletín no te autoriza a hacer con ella lo que quieras.</div>
+    </div>
+  </div>
+  <div class="src">Reglamento (UE) 2016/679, art. 9.</div>
+  <aside class="notes">Enlazar con el temario: protección de datos entra en 26 de los 41 temarios oficiales que hemos revisado para el curso. No es asesoría legal.</aside>
+</section>
+
+<section class="slide dark sep" style="--c:#a78bfa">
+  <div class="num">4</div>
+  <h2>Comprobar en el BOE</h2>
+  <p class="lead">Treinta segundos por afirmación. Es el hábito que más vale de todo el curso.</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">30 minutos</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 4 · El método</div>
+  <h2>Del «dice la IA» al «dice la ley»</h2>
+  <p class="lead">Ejemplo: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565" target="_blank" rel="noopener">Ley 39/2015, texto consolidado</a>.</p>
+  <div class="body">
+    <div class="flow"><div class="card"><span class="ico">🔎</span><h3>Abre la norma</h3><p style="font-size:15.5px">Busca su nombre en boe.es y entra en el texto consolidado</p></div><div class="arr">→</div><div class="card"><span class="ico">📌</span><h3>Ve al artículo</h3><p style="font-size:15.5px">Usa el índice o Ctrl+F con el número</p></div><div class="arr">→</div><div class="card"><span class="ico">🔤</span><h3>Busca la frase</h3><p style="font-size:15.5px">Pega la cita exacta. Si no aparece, desconfía</p></div><div class="arr">→</div><div class="card"><span class="ico">📅</span><h3>Mira la fecha</h3><p style="font-size:15.5px">Comprueba que es la redacción vigente</p></div></div>
+  </div>
+  <div class="note-box ">El <b>texto consolidado</b> reúne los cambios de la ley y es informativo. El valor oficial lo tiene lo publicado en el diario. En la oposición cuenta la norma vigente en la fecha que digan <b>las bases</b>.</div>
+  <aside class="notes">Hacerlo en directo con el artículo 68. Enseñar también el selector de redacciones, que muestra cómo decía el artículo en cada fecha.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 4 · Caza de errores</div>
+  <h2>Esta respuesta tiene cuatro errores. Encuéntralos</h2>
+  <div class="body">
+    <div class="col destapa">
+      <div class="mock"><div class="bar">Respuesta de ejemplo, con errores puestos a propósito</div><div class="in"><p style="font-size:18.5px;line-height:1.6">Si la solicitud tiene defectos, la Administración da <b>quince</b> días para corregirlos (artículo 68). El plazo puede ampliarse hasta <b>diez</b> días más en cualquier procedimiento, <b>incluidos los selectivos</b>. Si no se corrige, la solicitud <b>se desestima</b>.</p></div></div>
+      <p style="margin:16px 0 10px"><button type="button" class="bot">Ver la corrección</button></p>
+      <div class="sol"><ul><li><span class="mal">quince</span> → <span class="bien">diez</span> días.</li><li>Ampliable hasta <span class="mal">diez</span> → <span class="bien">cinco</span> días.</li><li><span class="mal">incluidos</span> → <span class="bien">salvo</span> los procedimientos selectivos o de concurrencia competitiva.</li><li><span class="mal">se desestima</span> → <span class="bien">se le tiene por desistido</span>, previa resolución.</li></ul></div>
+    </div>    <div class="col narrow">
+      <div class="card"><h3>Tu turno · 5 minutos</h3><p style="margin-top:6px">Abre el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565" target="_blank" rel="noopener">artículo 68 en el BOE</a> y corrige la respuesta <b>antes</b> de destapar la solución.</p></div>
+      <div class="note-box warn">El tercero te afecta como opositor: en un proceso selectivo ese plazo <b>no se amplía</b>.</div>
+    </div>
+  </div>
+  <div class="src">Ley 39/2015, art. 68.1 y 68.2.</div>
+  <aside class="notes">Dejar cinco minutos reales. El texto se ha escrito para el curso, no procede de un modelo. Preguntar cuántos habrían dado por buena la respuesta sin mirar la ley.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 4 · La solución</div>
+  <h2>Lo que dice el artículo 68</h2>
+  <div class="body">
+    <div class="col" style="flex:1.5">
+      <div class="ley"><p>1. Si la solicitud de iniciación no reúne los requisitos […] se requerirá al interesado para que, en un plazo de <span class="bien">diez días</span>, subsane la falta o acompañe los documentos preceptivos, con indicación de que, si así no lo hiciera, <span class="bien">se le tendrá por desistido</span> de su petición, previa resolución […].</p><p style="margin-top:12px">2. Siempre que <span class="bien">no se trate de procedimientos selectivos</span> o de concurrencia competitiva, este plazo podrá ser ampliado prudencialmente, <span class="bien">hasta cinco días</span>, a petición del interesado o a iniciativa del órgano […].</p></div>
+    </div>    <div class="col narrow">
+      <p>¿Diez días hábiles o naturales?</p>
+      <div class="note-box ok">Hábiles. Lo dice <b>otro artículo</b>, el 30.2: si no se expresa otro cómputo, los plazos por días son hábiles y se excluyen sábados, domingos y festivos.</div>
+    </div>
+  </div>
+  <div class="src">Ley 39/2015, arts. 68 y 30.2. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565" target="_blank" rel="noopener">Texto consolidado</a>.</div>
+  <aside class="notes">Buen ejemplo de por qué no basta un artículo suelto: el 68 no aclara el cómputo. Los corchetes indican texto omitido.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 4 · Entregable</div>
+  <h2>Ahora con una respuesta tuya</h2>
+  <p class="lead">Vale cualquier chat, también gratuito. Guarda la pregunta, la respuesta y tu corrección en el cuaderno.</p>
+  <div class="body">
+    <div class="cards c3">
+      <div class="card"><span class="step-n">1</span><h3>Pregunta</h3><p>Elige un artículo de tu temario y pide a la IA que te lo explique, <b>sin</b> darle el texto.</p></div>
+      <div class="card"><span class="step-n">2</span><h3>Comprueba</h3><p>Subraya cada dato: plazo, órgano, número de artículo. Búscalos uno a uno en el BOE.</p></div>
+      <div class="card"><span class="step-n">3</span><h3>Corrige</h3><p>Anota qué estaba bien, qué estaba mal y la frase literal que lo demuestra.</p></div>
+    </div>
+  </div>
+  <div class="note-box ">¿No tenía errores? También vale: escribe <b>cómo lo has comprobado</b>. Un acierto sin comprobar no cuenta.</div>
+  <aside class="notes">Diez minutos. Quien termine antes, que repita la misma pregunta dando el texto de la ley y compare.</aside>
+</section>
+
+<section class="slide dark sep" style="--c:#f59e0b">
+  <div class="num">5</div>
+  <h2>Tu clave y tu ficha</h2>
+  <p class="lead">Paso a paso, con tope de gasto desde el primer minuto.</p>
+  <p style="font-size:18px;color:#c9d3e6;margin-top:6px">30 minutos</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 5 · Antes de empezar</div>
+  <h2>Tu clave: seis reglas</h2>
+  <div class="body">
+    <div class="cards c3">
+      <div class="card"><span class="step-n" style=--c:var(--bad)>1</span><h3>Es como una tarjeta</h3><p>Nunca en un correo, un chat, un documento compartido ni una captura.</p></div>
+      <div class="card"><span class="step-n">2</span><h3>Con tope de gasto</h3><p>Presupuesto mensual bajo y aviso por correo antes de llegar.</p></div>
+      <div class="card"><span class="step-n">3</span><h3>Sin recarga automática</h3><p>Es la forma más común de gastar de más sin enterarse.</p></div>
+      <div class="card"><span class="step-n">4</span><h3>Con nombre</h3><p>Por ejemplo, <code>curso-oposiciones</code>. Así la revocas sin tocar nada más.</p></div>
+      <div class="card"><span class="step-n">5</span><h3>Modelo económico</h3><p>Basta para estudiar. Sube solo si el resultado no convence.</p></div>
+      <div class="card"><span class="step-n">6</span><h3>Si se ve, revócala</h3><p>Borrarla y crear otra es gratis y tarda segundos.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Nadie comparte pantalla mientras crea la clave. El curso no necesita las claves de nadie.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 5 · Pasos 1 y 2</div>
+  <h2>Cuenta en la plataforma y saldo mínimo</h2>
+  <div class="body">
+    <div class="col">
+      <p><span class="step-n">1</span> Entra en <b>platform.openai.com</b>, la plataforma de desarrollo, <b>no</b> ChatGPT. Verifica el correo y el móvil.</p>
+      <p style="margin-top:16px"><span class="step-n">2</span> <b>Settings → Billing</b> → <i>Add payment method</i>. Añade el mínimo, <b>5 $</b>. Sin saldo, la clave existe pero no responde.</p>
+      <div class="note-box warn">Deja <b>Auto recharge</b> desactivado.</div>
+    </div>    <div class="col narrow">
+      <div class="mock"><div class="bar">platform.openai.com · Billing</div><div class="in"><div class="row"><span>Credit balance</span><b>$5.00</b></div><div class="row"><span>Add payment method</span><span class="btn">Add</span></div><div class="row"><span>Auto recharge</span><span class="toggle hl"></span></div><p style="font-size:13px;color:var(--muted);margin-top:8px">Esquema de la pantalla: la real puede cambiar.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">Con 5 dólares y un modelo económico hay de sobra para el curso. Este gasto lo paga cada estudiante aparte de la matrícula.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 5 · Pasos 3 y 4</div>
+  <h2>Tope de gasto y la clave</h2>
+  <div class="body">
+    <div class="col">
+      <p><span class="step-n">3</span> En <b>Limits</b>: presupuesto mensual de <b>5 $</b> y aviso por correo al llegar a <b>4 $</b>.</p>
+      <p style="margin-top:16px"><span class="step-n">4</span> En <b>API keys</b> → <i>Create new secret key</i>. Nombre: <code>curso-oposiciones</code>.</p>
+      <div class="note-box warn">La clave <b>se muestra una sola vez</b>. Cópiala en ese momento y guárdala en un gestor de contraseñas.</div>
+    </div>    <div class="col narrow">
+      <div class="mock"><div class="bar">platform.openai.com · API keys</div><div class="in"><p style="font-weight:600;margin-bottom:8px;font-size:15px">Save your key</p><div class="row"><span class="mono">sk-proj-••••••••••••</span><span class="btn">Copy</span></div><p style="font-size:13px;color:var(--bad);margin-top:8px">No volverás a ver esta clave.</p><p style="font-size:13px;color:var(--muted);margin-top:4px">Esquema de la pantalla.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">Si alguien la pierde, se borra y se crea otra.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 5 · Plan B</div>
+  <h2>¿No quieres poner una tarjeta? Clave gratuita de Gemini</h2>
+  <div class="body">
+    <div class="col">
+      <ol style="padding-left:1.2em;font-size:20px"><li>Entra en <b>aistudio.google.com</b> con una cuenta de Google.</li><li><b>Get API key</b> → crea una clave. El nivel gratuito limita las peticiones por minuto y por día.</li><li>En las apps del curso, pulsa <b>IA</b>, elige <b>Google Gemini</b> y pega la clave.</li></ol>
+    </div>    <div class="col narrow">
+      <div class="note-box warn">En un nivel gratuito, lo que envías puede usarse para mejorar los productos del proveedor. <b>Lee las condiciones vigentes</b> y no mandes datos personales.</div>
+      <div class="note-box ok">Para este curso enviamos <b>leyes y bases publicadas</b>, que ya son públicas.</div>
+    </div>
+  </div>
+  <div class="src">Gemini API Additional Terms of Service: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">ai.google.dev/gemini-api/terms</a>.</div>
+  <aside class="notes">Las condiciones de Google distinguen por país; comprobar las vigentes el día de la sesión en ai.google.dev/gemini-api/terms.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 5 · Paso 5</div>
+  <h2>Prueba la clave en EstudIA</h2>
+  <div class="body">
+    <div class="col">
+      <ol style="padding-left:1.2em;font-size:20px"><li>Abre <a href="https://fborrasumh.github.io/Estudia/" target="_blank" rel="noopener">EstudIA</a> y pulsa <b>IA</b>, arriba a la derecha.</li><li>Elige proveedor, pega la clave y selecciona un modelo económico.</li><li>Pulsa <b>Ver un ejemplo</b> para conocer la pantalla: funciona sin clave.</li></ol>
+      <div class="note-box ok">La clave se guarda solo en tu navegador. En otro ordenador tendrás que pegarla de nuevo.</div>
+    </div>    <div class="col narrow">
+      <div class="card"><h3>Si no responde</h3><p style="margin-top:6px"><b>insufficient_quota</b>: falta saldo (paso 2).<br><b>incorrect API key</b>: casi siempre, un espacio pegado al copiar.</p></div>
+      <div class="note-box warn">En un ordenador compartido, borra la clave al terminar.</div>
+    </div>
+  </div>
+  <aside class="notes">La usaremos a fondo en la sesión 2.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Bloque 5 · Tu ficha</div>
+  <h2>Ficha de opositor: el punto de partida</h2>
+  <p class="lead">Diez minutos. Está en la hoja 1 del cuaderno.</p>
+  <div class="body">
+    <div class="cards c2">
+      <div class="card"><h3>Oposiciones</h3><p>Una principal y hasta tres más. Organismo, plazas y si hay convocatoria abierta.</p></div>
+      <div class="card"><h3>Tiempo</h3><p>Horas reales por semana y fecha prevista del examen, si se conoce.</p></div>
+      <div class="card"><h3>Punto fuerte</h3><p>Las dos materias que mejor llevas.</p></div>
+      <div class="card"><h3>Punto débil</h3><p>Las dos que se te resisten: ahí empezará tu plan de la sesión 4.</p></div>
+    </div>
+  </div>
+  <div class="note-box ">Para la sesión 2, trae <b>el enlace o el PDF de las bases</b> de tu oposición principal.</div>
+  <aside class="notes">No hace falta escribir nombre ni DNI en la ficha.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Fuentes</div>
+  <h2 style="font-size:32px">Referencias de la sesión</h2>
+  <ol class="refs" style="margin-top:12px"><li>Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565" target="_blank" rel="noopener">BOE-A-2015-10565</a></li><li>Reglamento (UE) 2016/679, general de protección de datos. <a href="https://www.boe.es/doue/2016/119/L00001-00088.pdf" target="_blank" rel="noopener">DOUE L 119</a></li><li>Bastani H, Bastani O, Sungu A et al. Generative AI without guardrails can harm learning: evidence from high school mathematics. PNAS 2025;122(26):e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">doi:10.1073/pnas.2422633122</a></li><li>Evaluación del razonamiento jurídico de los modelos de lenguaje ante el examen de acceso a la Abogacía Española. Universidad Pontificia Comillas. <a href="https://repositorio.comillas.edu/items/56246039-f1c4-4e13-948f-2638017b7ace" target="_blank" rel="noopener">Repositorio</a></li><li>Queen O, Zou J. The shelf life of LLM findings. Stanford, 2 de noviembre de 2026 (blog, sin revisión por pares).</li></ol>
+  <aside class="notes">Los textos legales se citan por el texto consolidado del BOE, que es informativo: solo tiene valor oficial lo publicado en el diario.</aside>
+</section>
+
+<section class="slide dark">
+  <div class="kicker" style="--c:#9cc0ff">Para recordar</div>
+  <h2 style="font-size:50px;margin-top:30px;max-width:1050px">La IA propone. La ley decide. Tú compruebas.</h2>
+  <ul style="margin-top:20px;color:#dbe3f2"><li>Dale siempre el texto de la norma y pídele la frase exacta.</li><li>Una cita que no aparece en el BOE no se estudia.</li><li>Clave con tope de gasto y sin recarga automática.</li><li>Próxima sesión: del boletín al temario. Trae las bases de tu oposición.</li></ul>
+  <p style="margin-top:22px;font-size:19px;color:#c9d3e6">Presentaciones y materiales: <a href="../" style="color:#9cc0ff">portal del curso</a></p>
+  <aside class="notes">Recordar el entregable: clave lista, ficha y una respuesta corregida.</aside>
+</section>
+
+</main>
+<div id="notes"><b>Notas</b><span id="notesTxt"></span></div>
+<script src="../comun/deck.js"></script>
+</body>
+</html>
