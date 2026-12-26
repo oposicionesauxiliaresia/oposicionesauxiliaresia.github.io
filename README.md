@@ -1,6 +1,6 @@
 # Preparación de oposiciones de auxiliar administrativo con inteligencia artificial
 
-Portal y presentaciones de un curso en línea de cuatro sesiones. **Curso en preparación, pendiente de aprobación por la UMH.** El formato parte de [Del prompt al DOI](https://delpromptaldoi.github.io/).
+Portal y presentaciones de un curso a distancia de cuatro sesiones grabadas. **Curso en preparación, pendiente de aprobación por la UMH.** El formato parte de [Del prompt al DOI](https://delpromptaldoi.github.io/).
 
 | Sesión | Presentación |
 |---|---|
