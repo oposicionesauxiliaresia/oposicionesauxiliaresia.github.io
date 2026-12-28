@@ -9,6 +9,8 @@ Portal y presentaciones de un curso a distancia de cuatro sesiones grabadas. **C
 | 3. Del temario al examen | `sesion3/` |
 | 4. OráculoAuxiliar | `sesion4/` |
 
+Los vídeos de las cuatro sesiones están en [oposicionesauxiliaresia/videos](https://github.com/oposicionesauxiliaresia/videos) y se ven en https://oposicionesauxiliaresia.github.io/videos/
+
 - `comun/`: estilo y funcionamiento de las cuatro presentaciones.
 - `materiales/`: cuaderno del opositor (Word) y texto de práctica de la Ley 39/2015.
 
